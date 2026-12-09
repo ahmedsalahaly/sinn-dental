@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-pearl: 247 245 250; --c-ink: 27 21 48; --c-card: 255 255 255;
+  --c-lilac: 231 225 245; --c-mint: 201 238 223; --c-line: 221 215 234;
+  --c-coral: 255 107 87; --c-deep: 27 21 48; --c-ondeep: 247 245 250;
+  --font-display: "Syne"; --font-body: "Hanken Grotesk";
+}
+.dark {
+  --c-pearl: 20 16 31; --c-ink: 241 237 250; --c-card: 30 24 48;
+  --c-lilac: 42 33 69; --c-mint: 23 53 46; --c-line: 58 49 88;
+  --c-coral: 255 122 104; --c-deep: 12 9 24; --c-ondeep: 247 245 250;
+  color-scheme: dark;
+}
+html[lang="ar"] { --font-display: "Cairo"; --font-body: "Tajawal"; }
+
+@layer base {
+  body { @apply bg-pearl font-body text-ink text-lg leading-relaxed antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-coral; }
+  input, select, textarea { @apply w-full rounded-xl border border-line bg-card px-3.5 py-3 text-base text-ink; }
+  label { @apply block text-base font-medium mb-1; }
+  summary { @apply cursor-pointer list-none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+/* Arabic: never add letter-spacing (it breaks the joined letters) and give lines more room */
+[dir="rtl"] * { letter-spacing: 0 !important; }
+[dir="rtl"] body { line-height: 1.85; }
+[dir="rtl"] .font-display { line-height: 1.35 !important; }
+
+@layer utilities {
+  .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
